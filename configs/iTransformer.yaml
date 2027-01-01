@@ -1,0 +1,17 @@
+# iTransformer: self-attention over the variables.
+
+# Tokens
+patch_len: 0            # 0: the whole window, one token per variable
+stride: 0
+pad_end: 0
+position: false         # one token per variable, nothing to order
+calendar: true          # month, day, weekday and hour as four more tokens
+
+# Layers
+time_layers: 0
+variable_layers: 3
+bias: true              # in the embedding; the attention always has one
+
+# Attention over variables
+n_heads: 8
+variable_slots: 0       # K > 0: mix K routed slots instead of the variables

@@ -1,0 +1,6 @@
+# shellcheck scripts/*.sh scripts/*.sbatch
+shell=bash
+# Sourced files lie on the cluster.
+disable=SC1090,SC1091
+# The names of the runs hold no spaces, so listing them with ls is safe.
+disable=SC2010,SC2012,SC2013

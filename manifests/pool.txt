@@ -1,0 +1,58 @@
+--model PatchTST --dataset Solar --pred_len 12 --seed 42 --accum_steps 4 block_norm=batch
+--model PatchTST --dataset Solar --pred_len 48 --seed 42 --accum_steps 4 block_norm=batch
+--model PatchTST --dataset Solar --pred_len 96 --seed 42 --accum_steps 4 block_norm=batch
+--model PatchTST --dataset Solar --pred_len 24 --seed 42 --accum_steps 4 block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 4 block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 4 block_norm=batch
+--model iTransformer --dataset Solar --pred_len 12 --seed 42
+--model iTransformer --dataset Traffic-CA --pred_len 12 --seed 42 lr=0.0005
+--model TiF-P --dataset Traffic-CA --pred_len 48 --seed 42 --accum_steps 4 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 4 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 4 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-T --dataset Solar --pred_len 96 --seed 42 --accum_steps 8 time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 48 --seed 42 --accum_steps 8 time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 24 --seed 42 --accum_steps 8 time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 12 --seed 42 --accum_steps 8 time_static_kernel=none
+--model TiF-S --dataset Solar --pred_len 96 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 48 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 24 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 12 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 96 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 48 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 24 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 12 --seed 42 --accum_steps 2 static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model PatchTST --dataset Atec --pred_len 24 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset Temp --pred_len 24 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Meter --pred_len 24 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Wind --pred_len 24 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Meter --pred_len 96 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Meter --pred_len 48 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Meter --pred_len 12 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Temp --pred_len 96 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Temp --pred_len 48 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Temp --pred_len 12 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Atec --pred_len 96 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset Atec --pred_len 48 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset Atec --pred_len 12 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset Wind --pred_len 96 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Wind --pred_len 48 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset Wind --pred_len 12 --seed 42 --accum_steps 2 block_norm=batch lr=0.0005
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset AirQuality --pred_len 48 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset AirQuality --pred_len 24 --seed 42 block_norm=batch lr=0.0005
+--model PatchTST --dataset AirQuality --pred_len 12 --seed 42 block_norm=batch lr=0.0005
+--model iTransformer --dataset AirQuality --pred_len 96 --seed 42 lr=0.0005
+--model iTransformer --dataset AirQuality --pred_len 48 --seed 42 lr=0.0005
+--model iTransformer --dataset AirQuality --pred_len 24 --seed 42 lr=0.0005
+--model iTransformer --dataset AirQuality --pred_len 12 --seed 42 lr=0.0005
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 lr=0.0005
+--model iTransformer --dataset Atec --pred_len 48 --seed 42 lr=0.0005
+--model iTransformer --dataset Atec --pred_len 24 --seed 42 lr=0.0005
+--model iTransformer --dataset Atec --pred_len 12 --seed 42 lr=0.0005
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 lr=0.0005
+--model iTransformer --dataset Wind --pred_len 48 --seed 42 lr=0.0005
+--model iTransformer --dataset Wind --pred_len 24 --seed 42 lr=0.0005
+--model iTransformer --dataset Wind --pred_len 12 --seed 42 lr=0.0005
+--model iTransformer --dataset Temp --pred_len 96 --seed 42 lr=0.0005
+--model iTransformer --dataset Temp --pred_len 48 --seed 42 lr=0.0005
+--model iTransformer --dataset Temp --pred_len 12 --seed 42 lr=0.0005

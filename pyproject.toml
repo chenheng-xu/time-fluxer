@@ -1,0 +1,35 @@
+# Code style of the repository. The project runs from its root and is not installed as a package.
+#
+#     ruff format .
+#     ruff check .
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "C4", "SIM", "RUF100", "D"]
+ignore = [
+    "B905",  # zip() without strict=
+    "C408",  # dict(a=1), used for keyword arguments
+    "D102",  # methods whose name says it, such as forward()
+    "D105",  # magic methods
+    "D107",  # __init__(), documented by the class
+    "D203",  # the opposite of D211
+    "D213",  # the opposite of D212
+    "D401",  # imperative mood: many docstrings say what is returned
+    "D413",  # empty line after the last section
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "archive_sync", "dataset", "experiments", "layers", "main", "make_queue", "models",
+    "paper_main_table", "pool", "style",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D101", "D103"]  # the names of the tests say what they check
+"*/__init__.py" = ["D104"]

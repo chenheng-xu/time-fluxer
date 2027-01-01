@@ -1,0 +1,21 @@
+# PatchTST: self-attention over the patches of each variable.
+
+# Tokens
+patch_len: 16
+stride: 8
+pad_end: 8              # zeros appended to the window
+position: true          # fixed sinusoidal positions
+calendar: false
+
+# Layers
+time_layers: 3
+variable_layers: 0
+bias: true              # in the embedding; the attention always has one
+block_norm: batch       # batch: as published | layer: LayerNorm, the control for TiF-T
+
+# Attention over time
+n_heads: 8
+causal: false           # true: the control for TiF-T
+
+# Training
+every_position: false   # true: a forecast after every patch, for patches without overlap

@@ -1,0 +1,21 @@
+# TiF-T: causal fluxer over the patches of each variable.
+
+# Tokens
+patch_len: 16
+stride: 8
+pad_end: 8              # zeros appended to the window
+position: true          # fixed sinusoidal positions
+calendar: false
+
+# Layers
+time_layers: 3
+variable_layers: 0
+bias: true              # in the embedding and in both projections of the fluxer
+
+# Fluxer over time
+time_static_kernel: none    # none | explicit: one vector per lag in patches
+time_skip: false            # learned constant per channel on the kernel spectrum
+time_closure: causal        # causal | circular (ablation)
+
+# Training
+every_position: false   # true: a forecast after every patch, for patches without overlap

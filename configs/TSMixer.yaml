@@ -1,0 +1,11 @@
+# TSMixer: linear layers over time and MLPs over the variables.
+
+# Layers
+layers: 2
+
+# Normalization in the blocks
+block_norm: layer       # layer | batch (default of the published code) | patchtst (control)
+norm_eps: 0.001         # added to the variance; as published
+
+# Instance normalization
+revin_affine: false     # true: learned scale and shift per variable, as published

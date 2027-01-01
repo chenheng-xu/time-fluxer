@@ -1,0 +1,1268 @@
+# Seed 42: small datasets, main table
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model iTransformer --dataset AirQuality --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset AirQuality --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset AirQuality --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset AirQuality --pred_len 12 --seed 42 bias=true
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 42 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 42 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 42 bias=true time_static_kernel=none
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 48 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 24 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 12 --seed 42 bias=true block_norm=batch
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset Atec --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset Atec --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset Atec --pred_len 12 --seed 42 bias=true
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 48 --seed 42 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 24 --seed 42 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 12 --seed 42 --accum_steps 2 bias=true time_static_kernel=none
+--model PatchTST --dataset Atec --pred_len 96 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 48 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 24 --seed 42 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 12 --seed 42 bias=true block_norm=batch
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset Wind --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset Wind --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset Wind --pred_len 12 --seed 42 bias=true
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 48 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 24 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 12 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Wind --pred_len 96 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 48 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 24 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 12 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Temp --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model iTransformer --dataset Temp --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset Temp --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset Temp --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset Temp --pred_len 12 --seed 42 bias=true
+--model TiF-T --dataset Temp --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 48 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 24 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 12 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Temp --pred_len 96 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 48 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 24 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 12 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Meter --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model iTransformer --dataset Meter --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset Meter --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset Meter --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset Meter --pred_len 12 --seed 42 bias=true
+--model TiF-T --dataset Meter --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 48 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 24 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 12 --seed 42 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Meter --pred_len 96 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 48 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 24 --seed 42 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 12 --seed 42 --accum_steps 2 bias=true block_norm=batch
+
+# Seed 42: small datasets, two-axis models
+--model TiF-S --dataset AirQuality --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 96 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 48 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 24 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 12 --seed 42 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+
+# Seed 42: large datasets, TiF-V
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 42 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 42 bias=true static_kernel=lowrank
+
+# Seed 42: large datasets, iTransformer
+--model iTransformer --dataset Traffic-CA --pred_len 96 --seed 42 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 48 --seed 42 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 24 --seed 42 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 12 --seed 42 bias=true
+--model iTransformer --dataset Solar --pred_len 96 --seed 42 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 48 --seed 42 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 24 --seed 42 bias=true lr=0.0001
+--model iTransformer --dataset Solar --pred_len 12 --seed 42 bias=true lr=0.0005
+
+# Seed 42: large datasets, other models of the main table
+--model TiF-T --dataset Traffic-CA --pred_len 96 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 48 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Traffic-CA --pred_len 96 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 48 --seed 42 --accum_steps 4 bias=true block_norm=batch lr=0.0005
+--model PatchTST --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model TiF-T --dataset Solar --pred_len 96 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 48 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 24 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 12 --seed 42 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Solar --pred_len 96 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 48 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 24 --seed 42 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 12 --seed 42 --accum_steps 4 bias=true block_norm=batch
+
+# Seed 42: large datasets, two-axis models
+--model TiF-S --dataset Traffic-CA --pred_len 96 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 48 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 96 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 48 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 24 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 12 --seed 42 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 96 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 48 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 24 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 12 --seed 42 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+
+# Seed 42: DLinear
+--model DLinear --dataset Solar --pred_len 96 --seed 42
+--model DLinear --dataset Solar --pred_len 48 --seed 42
+--model DLinear --dataset Solar --pred_len 24 --seed 42
+--model DLinear --dataset Solar --pred_len 12 --seed 42
+--model DLinear --dataset Traffic-CA --pred_len 96 --seed 42
+--model DLinear --dataset Traffic-CA --pred_len 48 --seed 42
+--model DLinear --dataset Traffic-CA --pred_len 24 --seed 42
+--model DLinear --dataset Traffic-CA --pred_len 12 --seed 42
+--model DLinear --dataset AirQuality --pred_len 96 --seed 42
+--model DLinear --dataset AirQuality --pred_len 48 --seed 42
+--model DLinear --dataset AirQuality --pred_len 24 --seed 42
+--model DLinear --dataset AirQuality --pred_len 12 --seed 42
+--model DLinear --dataset Atec --pred_len 96 --seed 42
+--model DLinear --dataset Atec --pred_len 48 --seed 42
+--model DLinear --dataset Atec --pred_len 24 --seed 42
+--model DLinear --dataset Atec --pred_len 12 --seed 42
+--model DLinear --dataset Wind --pred_len 96 --seed 42
+--model DLinear --dataset Wind --pred_len 48 --seed 42
+--model DLinear --dataset Wind --pred_len 24 --seed 42
+--model DLinear --dataset Wind --pred_len 12 --seed 42
+--model DLinear --dataset Temp --pred_len 96 --seed 42
+--model DLinear --dataset Temp --pred_len 48 --seed 42
+--model DLinear --dataset Temp --pred_len 24 --seed 42
+--model DLinear --dataset Temp --pred_len 12 --seed 42
+--model DLinear --dataset Meter --pred_len 96 --seed 42
+--model DLinear --dataset Meter --pred_len 48 --seed 42
+--model DLinear --dataset Meter --pred_len 24 --seed 42
+--model DLinear --dataset Meter --pred_len 12 --seed 42
+
+# Seed 42: TSMixer
+--model TSMixer --dataset Solar --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 96 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 48 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 24 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 12 --seed 42 block_norm=layer d_ff=64 revin_affine=false
+
+# Seed 42: TimesNet
+--model TimesNet --dataset Solar --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 96 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 48 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 24 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 12 --seed 42 bias=true calendar=true d_model=64 d_ff=64
+
+# Seed 42: U-Cast
+--model U-Cast --dataset Solar --pred_len 96 --seed 42 lr=0.0005
+--model U-Cast --dataset Solar --pred_len 48 --seed 42
+--model U-Cast --dataset Solar --pred_len 24 --seed 42
+--model U-Cast --dataset Solar --pred_len 12 --seed 42
+--model U-Cast --dataset Traffic-CA --pred_len 96 --seed 42
+--model U-Cast --dataset Traffic-CA --pred_len 48 --seed 42
+--model U-Cast --dataset Traffic-CA --pred_len 24 --seed 42
+--model U-Cast --dataset Traffic-CA --pred_len 12 --seed 42 lr=0.0005
+--model U-Cast --dataset AirQuality --pred_len 96 --seed 42
+--model U-Cast --dataset AirQuality --pred_len 48 --seed 42
+--model U-Cast --dataset AirQuality --pred_len 24 --seed 42
+--model U-Cast --dataset AirQuality --pred_len 12 --seed 42
+--model U-Cast --dataset Atec --pred_len 96 --seed 42
+--model U-Cast --dataset Atec --pred_len 48 --seed 42
+--model U-Cast --dataset Atec --pred_len 24 --seed 42
+--model U-Cast --dataset Atec --pred_len 12 --seed 42
+--model U-Cast --dataset Wind --pred_len 96 --seed 42
+--model U-Cast --dataset Wind --pred_len 48 --seed 42
+--model U-Cast --dataset Wind --pred_len 24 --seed 42
+--model U-Cast --dataset Wind --pred_len 12 --seed 42
+--model U-Cast --dataset Temp --pred_len 96 --seed 42
+--model U-Cast --dataset Temp --pred_len 48 --seed 42
+--model U-Cast --dataset Temp --pred_len 24 --seed 42
+--model U-Cast --dataset Temp --pred_len 12 --seed 42
+--model U-Cast --dataset Meter --pred_len 96 --seed 42
+--model U-Cast --dataset Meter --pred_len 48 --seed 42
+--model U-Cast --dataset Meter --pred_len 24 --seed 42
+--model U-Cast --dataset Meter --pred_len 12 --seed 42
+
+# Seed 42, ablation: without the dynamic kernel
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 42 bias=true dynamic_kernel=false static_kernel=lowrank
+
+# Seed 42, ablation: closure of the variable axis, without calendar tokens
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+
+# Seed 42, ablation: one model for every history, H = 96
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 42 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Atec --pred_len 96 --seed 42 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Wind --pred_len 96 --seed 42 --accum_steps 2 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+
+# Seed 42, ablation: one model per history, H = 96
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none seq_len=80
+
+# Seed 42, ablation: closure of the time axis under the flattened head
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 42 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 42 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 42 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 42 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 42 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 48 --seed 42 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 24 --seed 42 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 12 --seed 42 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 42 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 48 --seed 42 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 24 --seed 42 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 12 --seed 42 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+
+# Seed 42, ablation: other orders of the variables, H = 96
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true static_kernel=lowrank var_permute=3
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 bias=true var_permute=1
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 bias=true var_permute=2
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 bias=true var_permute=3
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 bias=true var_permute=1
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 bias=true var_permute=2
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 bias=true var_permute=3
+
+# Seed 42, ablation: 64 routed slots on the variable axis, blind to the order of the variables
+--model TiF-V --dataset Atec --pred_len 96 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 48 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 24 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 12 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 96 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 48 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 24 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 12 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 96 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 48 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 24 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 12 --seed 42 bias=true static_kernel=lowrank variable_slots=64
+--model iTransformer --dataset Atec --pred_len 96 --seed 42 bias=true variable_slots=64
+--model iTransformer --dataset Wind --pred_len 96 --seed 42 bias=true variable_slots=64
+--model iTransformer --dataset Solar --pred_len 96 --seed 42 bias=true variable_slots=64
+
+# Seed 43: all runs again
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset AirQuality --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset AirQuality --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset AirQuality --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset AirQuality --pred_len 12 --seed 43 bias=true
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 43 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 43 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 43 bias=true time_static_kernel=none
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 48 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 24 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 12 --seed 43 bias=true block_norm=batch
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset Atec --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset Atec --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset Atec --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset Atec --pred_len 12 --seed 43 bias=true
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 48 --seed 43 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 24 --seed 43 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 12 --seed 43 --accum_steps 2 bias=true time_static_kernel=none
+--model PatchTST --dataset Atec --pred_len 96 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 48 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 24 --seed 43 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 12 --seed 43 bias=true block_norm=batch
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset Wind --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset Wind --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset Wind --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset Wind --pred_len 12 --seed 43 bias=true
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 48 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 24 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 12 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Wind --pred_len 96 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 48 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 24 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 12 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Temp --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset Temp --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset Temp --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset Temp --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset Temp --pred_len 12 --seed 43 bias=true
+--model TiF-T --dataset Temp --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 48 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 24 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 12 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Temp --pred_len 96 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 48 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 24 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 12 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Meter --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset Meter --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset Meter --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset Meter --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset Meter --pred_len 12 --seed 43 bias=true
+--model TiF-T --dataset Meter --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 48 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 24 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 12 --seed 43 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Meter --pred_len 96 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 48 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 24 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 12 --seed 43 --accum_steps 2 bias=true block_norm=batch
+--model TiF-S --dataset AirQuality --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 96 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 48 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 24 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 12 --seed 43 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 43 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 43 bias=true static_kernel=lowrank
+--model iTransformer --dataset Traffic-CA --pred_len 96 --seed 43 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 48 --seed 43 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 24 --seed 43 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 12 --seed 43 bias=true
+--model iTransformer --dataset Solar --pred_len 96 --seed 43 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 48 --seed 43 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 24 --seed 43 bias=true lr=0.0001
+--model iTransformer --dataset Solar --pred_len 12 --seed 43 bias=true lr=0.0005
+--model TiF-T --dataset Traffic-CA --pred_len 96 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 48 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 24 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 12 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Traffic-CA --pred_len 96 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 48 --seed 43 --accum_steps 4 bias=true block_norm=batch lr=0.0005
+--model PatchTST --dataset Traffic-CA --pred_len 24 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 12 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model TiF-T --dataset Solar --pred_len 96 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 48 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 24 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 12 --seed 43 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Solar --pred_len 96 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 48 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 24 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 12 --seed 43 --accum_steps 4 bias=true block_norm=batch
+--model TiF-S --dataset Traffic-CA --pred_len 96 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 48 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 24 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 12 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 96 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 48 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 24 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 12 --seed 43 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 96 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 48 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 24 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 12 --seed 43 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model DLinear --dataset Solar --pred_len 96 --seed 43
+--model DLinear --dataset Solar --pred_len 48 --seed 43
+--model DLinear --dataset Solar --pred_len 24 --seed 43
+--model DLinear --dataset Solar --pred_len 12 --seed 43
+--model DLinear --dataset Traffic-CA --pred_len 96 --seed 43
+--model DLinear --dataset Traffic-CA --pred_len 48 --seed 43
+--model DLinear --dataset Traffic-CA --pred_len 24 --seed 43
+--model DLinear --dataset Traffic-CA --pred_len 12 --seed 43
+--model DLinear --dataset AirQuality --pred_len 96 --seed 43
+--model DLinear --dataset AirQuality --pred_len 48 --seed 43
+--model DLinear --dataset AirQuality --pred_len 24 --seed 43
+--model DLinear --dataset AirQuality --pred_len 12 --seed 43
+--model DLinear --dataset Atec --pred_len 96 --seed 43
+--model DLinear --dataset Atec --pred_len 48 --seed 43
+--model DLinear --dataset Atec --pred_len 24 --seed 43
+--model DLinear --dataset Atec --pred_len 12 --seed 43
+--model DLinear --dataset Wind --pred_len 96 --seed 43
+--model DLinear --dataset Wind --pred_len 48 --seed 43
+--model DLinear --dataset Wind --pred_len 24 --seed 43
+--model DLinear --dataset Wind --pred_len 12 --seed 43
+--model DLinear --dataset Temp --pred_len 96 --seed 43
+--model DLinear --dataset Temp --pred_len 48 --seed 43
+--model DLinear --dataset Temp --pred_len 24 --seed 43
+--model DLinear --dataset Temp --pred_len 12 --seed 43
+--model DLinear --dataset Meter --pred_len 96 --seed 43
+--model DLinear --dataset Meter --pred_len 48 --seed 43
+--model DLinear --dataset Meter --pred_len 24 --seed 43
+--model DLinear --dataset Meter --pred_len 12 --seed 43
+--model TSMixer --dataset Solar --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 96 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 48 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 24 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 12 --seed 43 block_norm=layer d_ff=64 revin_affine=false
+--model TimesNet --dataset Solar --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 96 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 48 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 24 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 12 --seed 43 bias=true calendar=true d_model=64 d_ff=64
+--model U-Cast --dataset Solar --pred_len 96 --seed 43 lr=0.0005
+--model U-Cast --dataset Solar --pred_len 48 --seed 43
+--model U-Cast --dataset Solar --pred_len 24 --seed 43
+--model U-Cast --dataset Solar --pred_len 12 --seed 43
+--model U-Cast --dataset Traffic-CA --pred_len 96 --seed 43
+--model U-Cast --dataset Traffic-CA --pred_len 48 --seed 43
+--model U-Cast --dataset Traffic-CA --pred_len 24 --seed 43
+--model U-Cast --dataset Traffic-CA --pred_len 12 --seed 43 lr=0.0005
+--model U-Cast --dataset AirQuality --pred_len 96 --seed 43
+--model U-Cast --dataset AirQuality --pred_len 48 --seed 43
+--model U-Cast --dataset AirQuality --pred_len 24 --seed 43
+--model U-Cast --dataset AirQuality --pred_len 12 --seed 43
+--model U-Cast --dataset Atec --pred_len 96 --seed 43
+--model U-Cast --dataset Atec --pred_len 48 --seed 43
+--model U-Cast --dataset Atec --pred_len 24 --seed 43
+--model U-Cast --dataset Atec --pred_len 12 --seed 43
+--model U-Cast --dataset Wind --pred_len 96 --seed 43
+--model U-Cast --dataset Wind --pred_len 48 --seed 43
+--model U-Cast --dataset Wind --pred_len 24 --seed 43
+--model U-Cast --dataset Wind --pred_len 12 --seed 43
+--model U-Cast --dataset Temp --pred_len 96 --seed 43
+--model U-Cast --dataset Temp --pred_len 48 --seed 43
+--model U-Cast --dataset Temp --pred_len 24 --seed 43
+--model U-Cast --dataset Temp --pred_len 12 --seed 43
+--model U-Cast --dataset Meter --pred_len 96 --seed 43
+--model U-Cast --dataset Meter --pred_len 48 --seed 43
+--model U-Cast --dataset Meter --pred_len 24 --seed 43
+--model U-Cast --dataset Meter --pred_len 12 --seed 43
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 43 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 43 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Atec --pred_len 96 --seed 43 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Wind --pred_len 96 --seed 43 --accum_steps 2 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 43 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 43 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 43 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 43 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 43 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 48 --seed 43 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 24 --seed 43 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 12 --seed 43 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 43 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 48 --seed 43 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 24 --seed 43 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 12 --seed 43 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true static_kernel=lowrank var_permute=3
+--model iTransformer --dataset Atec --pred_len 96 --seed 43 bias=true var_permute=1
+--model iTransformer --dataset Atec --pred_len 96 --seed 43 bias=true var_permute=2
+--model iTransformer --dataset Atec --pred_len 96 --seed 43 bias=true var_permute=3
+--model iTransformer --dataset Wind --pred_len 96 --seed 43 bias=true var_permute=1
+--model iTransformer --dataset Wind --pred_len 96 --seed 43 bias=true var_permute=2
+--model iTransformer --dataset Wind --pred_len 96 --seed 43 bias=true var_permute=3
+--model TiF-V --dataset Atec --pred_len 96 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 48 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 24 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 12 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 96 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 48 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 24 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 12 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 96 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 48 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 24 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 12 --seed 43 bias=true static_kernel=lowrank variable_slots=64
+--model iTransformer --dataset Atec --pred_len 96 --seed 43 bias=true variable_slots=64
+--model iTransformer --dataset Wind --pred_len 96 --seed 43 bias=true variable_slots=64
+--model iTransformer --dataset Solar --pred_len 96 --seed 43 bias=true variable_slots=64
+
+# Seed 44: all runs again
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset AirQuality --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset AirQuality --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset AirQuality --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset AirQuality --pred_len 12 --seed 44 bias=true
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 44 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 44 bias=true time_static_kernel=none
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 44 bias=true time_static_kernel=none
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 48 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 24 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset AirQuality --pred_len 12 --seed 44 bias=true block_norm=batch
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset Atec --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset Atec --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset Atec --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset Atec --pred_len 12 --seed 44 bias=true
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 48 --seed 44 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 24 --seed 44 --accum_steps 2 bias=true time_static_kernel=none
+--model TiF-T --dataset Atec --pred_len 12 --seed 44 --accum_steps 2 bias=true time_static_kernel=none
+--model PatchTST --dataset Atec --pred_len 96 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 48 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 24 --seed 44 bias=true block_norm=batch
+--model PatchTST --dataset Atec --pred_len 12 --seed 44 bias=true block_norm=batch
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset Wind --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset Wind --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset Wind --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset Wind --pred_len 12 --seed 44 bias=true
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 48 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 24 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Wind --pred_len 12 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Wind --pred_len 96 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 48 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 24 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Wind --pred_len 12 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Temp --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset Temp --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset Temp --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset Temp --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset Temp --pred_len 12 --seed 44 bias=true
+--model TiF-T --dataset Temp --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 48 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 24 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Temp --pred_len 12 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Temp --pred_len 96 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 48 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 24 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Temp --pred_len 12 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model TiF-V --dataset Meter --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset Meter --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset Meter --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset Meter --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset Meter --pred_len 12 --seed 44 bias=true
+--model TiF-T --dataset Meter --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 48 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 24 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model TiF-T --dataset Meter --pred_len 12 --seed 44 --accum_steps 4 bias=true time_static_kernel=none
+--model PatchTST --dataset Meter --pred_len 96 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 48 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 24 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model PatchTST --dataset Meter --pred_len 12 --seed 44 --accum_steps 2 bias=true block_norm=batch
+--model TiF-S --dataset AirQuality --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset AirQuality --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset AirQuality --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Atec --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Atec --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Wind --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Wind --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Temp --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Temp --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Meter --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 96 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 48 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 24 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Meter --pred_len 12 --seed 44 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 44 bias=true static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 44 bias=true static_kernel=lowrank
+--model iTransformer --dataset Traffic-CA --pred_len 96 --seed 44 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 48 --seed 44 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 24 --seed 44 bias=true
+--model iTransformer --dataset Traffic-CA --pred_len 12 --seed 44 bias=true
+--model iTransformer --dataset Solar --pred_len 96 --seed 44 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 48 --seed 44 bias=true lr=0.0005
+--model iTransformer --dataset Solar --pred_len 24 --seed 44 bias=true lr=0.0001
+--model iTransformer --dataset Solar --pred_len 12 --seed 44 bias=true lr=0.0005
+--model TiF-T --dataset Traffic-CA --pred_len 96 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 48 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 24 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Traffic-CA --pred_len 12 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Traffic-CA --pred_len 96 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 48 --seed 44 --accum_steps 4 bias=true block_norm=batch lr=0.0005
+--model PatchTST --dataset Traffic-CA --pred_len 24 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Traffic-CA --pred_len 12 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model TiF-T --dataset Solar --pred_len 96 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 48 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 24 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model TiF-T --dataset Solar --pred_len 12 --seed 44 --accum_steps 8 bias=true time_static_kernel=none
+--model PatchTST --dataset Solar --pred_len 96 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 48 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 24 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model PatchTST --dataset Solar --pred_len 12 --seed 44 --accum_steps 4 bias=true block_norm=batch
+--model TiF-S --dataset Traffic-CA --pred_len 96 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 48 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 24 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Traffic-CA --pred_len 12 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 96 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 48 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 24 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Traffic-CA --pred_len 12 --seed 44 --accum_steps 4 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-S --dataset Solar --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 96 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 48 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 24 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model TiF-P --dataset Solar --pred_len 12 --seed 44 --accum_steps 2 bias=true static_kernel=lowrank patch_len=24 stride=24 pad_end=0
+--model DLinear --dataset Solar --pred_len 96 --seed 44
+--model DLinear --dataset Solar --pred_len 48 --seed 44
+--model DLinear --dataset Solar --pred_len 24 --seed 44
+--model DLinear --dataset Solar --pred_len 12 --seed 44
+--model DLinear --dataset Traffic-CA --pred_len 96 --seed 44
+--model DLinear --dataset Traffic-CA --pred_len 48 --seed 44
+--model DLinear --dataset Traffic-CA --pred_len 24 --seed 44
+--model DLinear --dataset Traffic-CA --pred_len 12 --seed 44
+--model DLinear --dataset AirQuality --pred_len 96 --seed 44
+--model DLinear --dataset AirQuality --pred_len 48 --seed 44
+--model DLinear --dataset AirQuality --pred_len 24 --seed 44
+--model DLinear --dataset AirQuality --pred_len 12 --seed 44
+--model DLinear --dataset Atec --pred_len 96 --seed 44
+--model DLinear --dataset Atec --pred_len 48 --seed 44
+--model DLinear --dataset Atec --pred_len 24 --seed 44
+--model DLinear --dataset Atec --pred_len 12 --seed 44
+--model DLinear --dataset Wind --pred_len 96 --seed 44
+--model DLinear --dataset Wind --pred_len 48 --seed 44
+--model DLinear --dataset Wind --pred_len 24 --seed 44
+--model DLinear --dataset Wind --pred_len 12 --seed 44
+--model DLinear --dataset Temp --pred_len 96 --seed 44
+--model DLinear --dataset Temp --pred_len 48 --seed 44
+--model DLinear --dataset Temp --pred_len 24 --seed 44
+--model DLinear --dataset Temp --pred_len 12 --seed 44
+--model DLinear --dataset Meter --pred_len 96 --seed 44
+--model DLinear --dataset Meter --pred_len 48 --seed 44
+--model DLinear --dataset Meter --pred_len 24 --seed 44
+--model DLinear --dataset Meter --pred_len 12 --seed 44
+--model TSMixer --dataset Solar --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Solar --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Traffic-CA --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset AirQuality --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Atec --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Wind --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Temp --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 96 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 48 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 24 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TSMixer --dataset Meter --pred_len 12 --seed 44 block_norm=layer d_ff=64 revin_affine=false
+--model TimesNet --dataset Solar --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Solar --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Traffic-CA --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset AirQuality --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Atec --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Wind --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Temp --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 96 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 48 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 24 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model TimesNet --dataset Meter --pred_len 12 --seed 44 bias=true calendar=true d_model=64 d_ff=64
+--model U-Cast --dataset Solar --pred_len 96 --seed 44 lr=0.0005
+--model U-Cast --dataset Solar --pred_len 48 --seed 44
+--model U-Cast --dataset Solar --pred_len 24 --seed 44
+--model U-Cast --dataset Solar --pred_len 12 --seed 44
+--model U-Cast --dataset Traffic-CA --pred_len 96 --seed 44
+--model U-Cast --dataset Traffic-CA --pred_len 48 --seed 44
+--model U-Cast --dataset Traffic-CA --pred_len 24 --seed 44
+--model U-Cast --dataset Traffic-CA --pred_len 12 --seed 44 lr=0.0005
+--model U-Cast --dataset AirQuality --pred_len 96 --seed 44
+--model U-Cast --dataset AirQuality --pred_len 48 --seed 44
+--model U-Cast --dataset AirQuality --pred_len 24 --seed 44
+--model U-Cast --dataset AirQuality --pred_len 12 --seed 44
+--model U-Cast --dataset Atec --pred_len 96 --seed 44
+--model U-Cast --dataset Atec --pred_len 48 --seed 44
+--model U-Cast --dataset Atec --pred_len 24 --seed 44
+--model U-Cast --dataset Atec --pred_len 12 --seed 44
+--model U-Cast --dataset Wind --pred_len 96 --seed 44
+--model U-Cast --dataset Wind --pred_len 48 --seed 44
+--model U-Cast --dataset Wind --pred_len 24 --seed 44
+--model U-Cast --dataset Wind --pred_len 12 --seed 44
+--model U-Cast --dataset Temp --pred_len 96 --seed 44
+--model U-Cast --dataset Temp --pred_len 48 --seed 44
+--model U-Cast --dataset Temp --pred_len 24 --seed 44
+--model U-Cast --dataset Temp --pred_len 12 --seed 44
+--model U-Cast --dataset Meter --pred_len 96 --seed 44
+--model U-Cast --dataset Meter --pred_len 48 --seed 44
+--model U-Cast --dataset Meter --pred_len 24 --seed 44
+--model U-Cast --dataset Meter --pred_len 12 --seed 44
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset AirQuality --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Meter --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Temp --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 96 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 48 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 24 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Traffic-CA --pred_len 12 --seed 44 bias=true dynamic_kernel=false static_kernel=lowrank
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=circular
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=causal
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true calendar=false static_kernel=lowrank variable_closure=symmetric
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none every_position=true stride=16 pad_end=0 time_closure=circular
+--model PatchTST --dataset AirQuality --pred_len 96 --seed 44 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Atec --pred_len 96 --seed 44 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model PatchTST --dataset Wind --pred_len 96 --seed 44 --accum_steps 2 bias=true block_norm=layer every_position=true stride=16 pad_end=0 causal=true
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none seq_len=16
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none seq_len=32
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none seq_len=48
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none seq_len=64
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none seq_len=80
+--model TiF-T --dataset AirQuality --pred_len 96 --seed 44 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 48 --seed 44 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 24 --seed 44 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset AirQuality --pred_len 12 --seed 44 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 96 --seed 44 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 48 --seed 44 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 24 --seed 44 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Atec --pred_len 12 --seed 44 --accum_steps 2 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 96 --seed 44 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 48 --seed 44 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 24 --seed 44 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-T --dataset Wind --pred_len 12 --seed 44 --accum_steps 4 bias=true time_static_kernel=none time_closure=circular
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=3
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=1
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=2
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true static_kernel=lowrank var_permute=3
+--model iTransformer --dataset Atec --pred_len 96 --seed 44 bias=true var_permute=1
+--model iTransformer --dataset Atec --pred_len 96 --seed 44 bias=true var_permute=2
+--model iTransformer --dataset Atec --pred_len 96 --seed 44 bias=true var_permute=3
+--model iTransformer --dataset Wind --pred_len 96 --seed 44 bias=true var_permute=1
+--model iTransformer --dataset Wind --pred_len 96 --seed 44 bias=true var_permute=2
+--model iTransformer --dataset Wind --pred_len 96 --seed 44 bias=true var_permute=3
+--model TiF-V --dataset Atec --pred_len 96 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 48 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 24 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Atec --pred_len 12 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 96 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 48 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 24 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Wind --pred_len 12 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 96 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 48 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 24 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model TiF-V --dataset Solar --pred_len 12 --seed 44 bias=true static_kernel=lowrank variable_slots=64
+--model iTransformer --dataset Atec --pred_len 96 --seed 44 bias=true variable_slots=64
+--model iTransformer --dataset Wind --pred_len 96 --seed 44 bias=true variable_slots=64
+--model iTransformer --dataset Solar --pred_len 96 --seed 44 bias=true variable_slots=64
+

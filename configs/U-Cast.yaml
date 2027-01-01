@@ -1,0 +1,13 @@
+# U-Cast: attention with learned queries that reduces the variables and restores them.
+
+# Tokens
+calendar: false         # as published; true: four more tokens
+
+# Layers
+layers: 2               # attentions down and as many up; as published
+bias: true              # in the embedding; as published
+n_heads: 1              # as published
+reduction: 16           # each attention down divides the number of tokens by this
+
+# Training
+alpha: 0.01             # weight of the regularizer; published values are 0.001 to 1 by dataset

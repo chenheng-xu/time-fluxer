@@ -1,0 +1,3 @@
+# DLinear: one linear map for the moving average of the window and one for the rest.
+
+moving_avg: 25          # steps in the moving average, odd

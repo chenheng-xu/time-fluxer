@@ -1,0 +1,10 @@
+# TimesNet: 2D convolutions over the window folded by its dominant periods.
+
+# Tokens
+calendar: true          # month, day, weekday and hour as four more input channels
+
+# Layers
+layers: 2
+bias: true              # in the embedding; false: as published
+top_k: 5                # periods per block
+num_kernels: 6          # convolutions per Inception layer, of widths 1, 3, ..., 11

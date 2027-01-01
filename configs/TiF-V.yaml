@@ -1,0 +1,23 @@
+# TiF-V: circular fluxer over the variables.
+
+# Tokens
+patch_len: 0            # 0: the whole window, one token per variable
+stride: 0
+pad_end: 0
+position: false         # one token per variable, nothing to order
+calendar: true          # month, day, weekday and hour as four more tokens
+
+# Layers
+time_layers: 0
+variable_layers: 3
+bias: true              # in the embedding and in both projections of the fluxer
+
+# Fluxer over variables
+dynamic_kernel: true
+static_kernel: lowrank      # none | explicit | lowrank | implicit
+kernel_rank: 16             # of lowrank
+kernel_hidden: 64           # of implicit
+kernel_bands: 8             # of implicit
+variable_skip: false        # learned constant per channel on the kernel spectrum
+variable_closure: circular  # circular | causal (one-sided) | symmetric (ablations)
+variable_slots: 0           # K > 0: mix K routed slots instead of the variables

@@ -1,0 +1,29 @@
+# TiF-S: the time layers of TiF-T, then the variable layers of TiF-V.
+
+# Tokens
+patch_len: 24           # 4 patches without overlap
+stride: 24
+pad_end: 0
+position: true          # fixed sinusoidal positions
+calendar: true          # month, day, weekday and hour as four more series
+
+# Layers
+time_layers: 2
+variable_layers: 2
+fusion: serial
+bias: true              # in the embedding and in both projections of the fluxer
+
+# Fluxer over time
+time_static_kernel: none    # none | explicit: one vector per lag in patches
+time_skip: false            # learned constant per channel on the kernel spectrum
+time_closure: causal        # causal | circular (ablation)
+
+# Fluxer over variables
+dynamic_kernel: true
+static_kernel: lowrank      # none | explicit | lowrank | implicit
+kernel_rank: 16             # of lowrank
+kernel_hidden: 64           # of implicit
+kernel_bands: 8             # of implicit
+variable_skip: false        # learned constant per channel on the kernel spectrum
+variable_closure: circular  # circular | causal (one-sided) | symmetric (ablations)
+variable_slots: 0           # K > 0: mix K routed slots instead of the variables

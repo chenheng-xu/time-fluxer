@@ -1,0 +1,31 @@
+# Settings shared by every model. The config of a model may only add keys of its own.
+
+seq_len: 96
+seed: 42
+
+# Training: Adam, cosine from lr to min_lr over the epochs, no warmup
+epochs: 20
+patience: 5             # epochs without a better validation MSE
+lr: 0.001
+min_lr: 0.000001
+weight_decay: 0.0
+clip_norm: 5.0
+
+# Windows per optimizer step, the same for every dataset and any number of GPUs. `--accum_steps` of
+# main.py splits the share of a GPU into smaller forward passes to fit memory. It does not change
+# the gradient (except for TimesNet, whose periods depend on the windows of one pass), so it is
+# recorded but not part of the run name.
+batch_size: 32
+
+# Speed on the GPU
+tf32: true              # TF32 matrix products; weights and all other operations stay FP32
+compile: true           # fuse the mixer blocks with torch.compile, which computes the same function
+
+# Data
+var_permute: 0          # not 0: relabel the variables with this seed
+
+# Width and dropout
+d_model: 512
+d_ff: 512
+dropout: 0.1            # after the embedding, after every mixer, and twice in the FFN
+mixer_dropout: 0.0      # inside the mixer: on the attention weights or on the convolution
