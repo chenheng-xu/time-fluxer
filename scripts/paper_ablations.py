@@ -122,6 +122,22 @@ for d in VARIABLE_AXIS:
         elif first:
             print(f'            {NAMES[d]} & {model} & ${first:.3f}$ & -- & -- & -- & -- \\\\')
 
+print('== fluxer over learned slots, which ignores the order')
+# learning rate of iTransformer at H = 12, 24, 48, 96, where it is not the default
+RATES = {'Solar': ('lr=0.0005', 'lr=0.0001', 'lr=0.0005', 'lr=0.0005')}
+gaps = []
+for d in VARIABLE_AXIS:
+    rows = {
+        V: [mse(V, d, h, CAL) for h in H],
+        f'{V} with slots': [mse(V, d, h, CAL + '_variable_slots=64') for h in H],
+        'iTransformer': [mse('iTransformer', d, h, r) for h, r in zip(H, RATES.get(d, [''] * 4))],
+    }
+    for model, r in rows.items():
+        cell = ' & '.join('--' if v is None else f'{v:.3f}' for v in r)
+        print(f'        {NAMES[d]} & {model} & {cell} \\\\')
+    gaps += [change(a, b) for a, b in zip(rows[f'{V} with slots'], rows['iTransformer'])]
+print('slots against iTransformer:', summary(gaps))
+
 if len(sys.argv) > 1:
     print('== one model for every history')
     with open(sys.argv[1]) as f:
