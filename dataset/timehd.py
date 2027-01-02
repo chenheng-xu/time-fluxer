@@ -11,7 +11,6 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
-import torch
 
 ROOT = os.environ.get('TIMEHD_ROOT', './data/TimeHD')
 
@@ -47,11 +46,13 @@ def build_cache(name):
     if dates.isna().any() or not dates.is_monotonic_increasing:
         raise ValueError(f'{name}: dates are missing or not increasing, check the date format')
     # Traffic-CA has an unnamed index column, which is not a variable.
-    columns = [
-        c for c in frame.columns if c.strip() not in ('', 'date') and not c.startswith('Unnamed:')
-    ]
+    # The frame is local: remove the few metadata columns instead of selecting (and copying)
+    # thousands of value columns before converting them to float32.
+    for column in list(frame.columns):
+        if column.strip() in ('', 'date') or column.startswith('Unnamed:'):
+            del frame[column]
     os.makedirs(os.path.dirname(values_path), exist_ok=True)
-    np.save(values_path, frame[columns].to_numpy(dtype=np.float32))
+    np.save(values_path, frame.to_numpy(dtype=np.float32))
     np.save(
         stamp_path,
         np.stack([dates.dt.month, dates.dt.day, dates.dt.weekday, dates.dt.hour], axis=1).astype(
@@ -89,6 +90,8 @@ class Windows:
     """
 
     def __init__(self, values, stamps, seq_len, pred_len):
+        import torch
+
         self.values, self.stamps = values, stamps
         self.seq_len = seq_len
         self.length = len(values) - seq_len - pred_len + 1
@@ -115,6 +118,8 @@ def load_splits(name, seq_len, pred_len, device, var_permute=0):
     Validation and test inputs may reach back `seq_len` steps into the previous split; their targets
     never do. `var_permute` relabels the variables with that seed.
     """
+    import torch
+
     values_path, stamp_path = cache_paths(name)
     if not (os.path.exists(values_path) and os.path.exists(stamp_path)):
         raise FileNotFoundError(f'no cache for {name}; run: python -m dataset.timehd {name}')
