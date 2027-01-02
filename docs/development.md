@@ -6,7 +6,8 @@
 
 - `scripts/paper_main_table.py --errors` turns the result files into the rows of the table with the
   MSE and MAE of every model, `scripts/paper_counts.py` into the counts in the text, and
-  `scripts/paper_ablations.py` into the tables and counts of the ablations.
+  `scripts/paper_ablations.py` into the tables and counts of the ablations,
+  `scripts/paper_orders.py` into the errors of trained models under other orders of the variables.
 - `sources/<figure>/plot.py` draws one figure each from the `data.json` that `sources/collect.py`
   writes; `sources/style.py` holds the colors and fonts they share.
   `sources/concept/` is a drawing without data. `sources/radar/` is not in the paper; the figure of
