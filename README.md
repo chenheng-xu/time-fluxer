@@ -1,235 +1,196 @@
-# Time Fluxer (TiF)
+<div align="center">
 
-High-dimensional time series forecasting with one gated spectral operator on both axes: causal over
-time, circular over variables. The baselines share the training loop, the data pipeline and, where
-they have one, the attention layer.
+<a href="https://chenheng-xu.github.io/time-fluxer-project/"><img src="assets/banner.webp" width="100%" alt="Time Fluxer: causal in time, circular across variables. Forecasts of one day for 5162 solar plants, drawn as beams of light on a map."></a>
 
-| Folder | Content |
-|---|---|
-| `models/`, `layers/` | the ten models and the layers they share |
-| `configs/` | one file per model and `train.yaml` with the protocol of all of them |
-| `dataset/` | the Time-HD data |
-| `experiments/` | training loop, queue, Slurm job, and the measurements on trained models |
-| `scripts/` | lists of runs, jobs on the cluster, and the tables of the paper |
-| `sources/` | one folder per figure of the paper |
-| `manifests/` | the current lists of runs |
-| `tests/` | unit tests |
+<h2>Causal in Time, Circular in Space for<br>High-Dimensional Time Series Forecasting</h2>
 
-## Models
+Chenheng Xu &nbsp;·&nbsp; Dan Wu &nbsp;·&nbsp; Ying Nian Wu &nbsp;·&nbsp; Yixin Zhu
 
-Every model is `Model(cfg)` with `forward(x, x_mark) -> y`, where `x` is `[B, L, C]`, `x_mark` is
-`[B, L, 4]` (month, day, weekday, hour) and `y` is `[B, H, C]`. Every linear layer and convolution
-has a bias.
+<sub>Peking University &nbsp;·&nbsp; University of California, Los Angeles</sub>
 
-PatchTST, iTransformer and all TiF variants are one shell, `layers/backbone.py:Forecaster`: instance
-norm, linear patch embedding, post-norm mixer blocks, linear head. The norm is LayerNorm, in
-PatchTST the BatchNorm of the published model. Otherwise only the mixer changes, and every mixer
-maps `[B, N, D]` to `[B, N, D]`. Dropout is 0.1 after the embedding, after every mixer and in the
-FFN. Inside the mixer, on the attention weights or the output of the convolution, there is none
-(`mixer_dropout`).
+<p>
+<a href="https://chenheng-xu.github.io/time-fluxer-project/"><img src="https://img.shields.io/badge/Project-Page-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="Project page"></a>
+<a href="https://chenheng-xu.github.io/time-fluxer-project/#video"><img src="https://img.shields.io/badge/Video-2:42-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="Video, 2:42"></a>
+<img src="https://img.shields.io/badge/arXiv-soon-6e7681?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=0d1117" alt="arXiv: soon">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="MIT license"></a>
+</p>
 
-| Model | Tokens at L = 96 | Mixer over time | Mixer over variables | Parameters at H = 96 |
-|---|---|---|---|---|
-| PatchTST | 12 patches per variable | `SelfAttention` | | 5.333 M |
-| TiF-T | 12 patches per variable | `Fluxer(causal)` | | 5.336 M |
-| iTransformer | 1 per variable + 4 calendar | | `SelfAttention` | 4.833 M |
-| TiF-V | 1 per variable + 4 calendar | | `Fluxer(circular)` | 4.836 M + static kernel |
-| TiF-S, TiF-P | 4 patches per variable + 4 per calendar series | `Fluxer(causal)` | `Fluxer(circular)` | 6.526 M + static kernel |
+**Time Fluxer (TiF) forecasts thousands of time series at once without attention.**<br>
+One fast global convolution mixes both axes, and it reads its kernel from the data.
 
-TiF-S and TiF-P have 2 of the time layers of TiF-T and 2 of the variable layers of TiF-V, with its
-calendar series, on patches of 24 steps without overlap or padding (TiF-T: 16 steps, stride 8, 8
-zeros at the end). The variable layers run at each of the 4 patches with shared weights and one
-static kernel per layer. TiF-S applies the time layers first. TiF-P runs both stacks on the patch
-embedding and adds them as `g * time + (1 - g) * variables`, where `g` is one sigmoid gate per
-channel, 0.5 at the start.
+</div>
 
-The other baselines keep their own architectures behind the same interface. These are their settings
-in the main table, the same on all datasets and horizons:
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><h3>22 of 28</h3>settings with a lower error when the fluxer replaces attention across variables</td>
+<td align="center" valign="top" width="33%"><h3>23 of 28</h3>settings in which TiF-S beats the best of six baselines</td>
+<td align="center" valign="top" width="33%"><h3>57 ×</h3>faster to train than iTransformer with fused attention at 100,000 variables</td>
+</tr>
+</table>
 
-| Model | Options in the queue | Layers | Calendar | Parameters | Differs from the published model in |
-|---|---|---|---|---|---|
-| DLinear | | | no | 0.002-0.019 M | |
-| TSMixer | `block_norm=layer d_ff=64 revin_affine=false` | 2 | no | 1.2-7.7 M | LayerNorm, the other choice of its code, for its default BatchNorm; no learned scale and shift in the instance norm |
-| TimesNet | `bias=true calendar=true d_model=64 d_ff=64` | 2 | four more input channels | 5.0-6.6 M | how it reads the calendar; bias in the embedding convolution |
-| U-Cast | | 2 down, 2 up | no | 4.6-4.8 M | dropout after the embedding and after the attention, not on its weights |
+<p align="center">
+<a href="#the-idea">Idea</a> &nbsp;•&nbsp;
+<a href="#the-layer">Layer</a> &nbsp;•&nbsp;
+<a href="#results">Results</a> &nbsp;•&nbsp;
+<a href="#quick-start">Quick start</a> &nbsp;•&nbsp;
+<a href="#documentation">Documentation</a> &nbsp;•&nbsp;
+<a href="#citation">Citation</a>
+</p>
 
-U-Cast (`models/UCast.py`), one token per variable, width 512, one head, no FFN:
+## The idea
+
+A global convolution computed with the FFT joins the end of an axis to its beginning. Whether that is a fault or a
+feature depends on the axis, so Time Fluxer closes the two axes differently.
+
+<table>
+<tr>
+<td width="50%"><img src="assets/time.webp" width="100%" alt="Along time, each position reads only itself and the past."></td>
+<td width="50%"><img src="assets/variables.webp" width="100%" alt="Across variables, the axis closes into a ring without an edge."></td>
+</tr>
+<tr>
+<td align="center"><b>Along time: causal</b><br>The wrap would show a position its own target.<br>We cut it, and every position reads only the past.</td>
+<td align="center"><b>Across variables: circular</b><br>Sensors have no first and no last one.<br>We keep the wrap, and no variable has an edge.</td>
+</tr>
+</table>
+
+## The layer
+
+<img src="assets/layer.webp" width="100%" alt="The fluxer splits its input into a signal, a kernel and a gate. The kernel is convolved with the signal, and the gate shapes the output.">
+
+The **fluxer** turns its input into a signal $u$, a kernel $c$ and a gate $z$. The kernel is as long as the axis and new for
+every input, and the FFT applies it in $O(N \log N)$:
+
+```math
+u, c, z = \mathrm{SiLU}(W_{\mathrm{in}}\, x), \qquad y = W_{\mathrm{out}}\, \mathrm{LayerNorm}\big((u \circledast c) \odot z\big)
+```
+
+It maps `[B, N, D]` to `[B, N, D]`, so it fits wherever self-attention does:
+
+```python
+import torch
+from layers.fluxer import Fluxer
+
+x = torch.randn(8, 1024, 512)                     # [batch, tokens, channels]
+over_time = Fluxer(512, closure='causal')         # token t reads the tokens <= t
+over_variables = Fluxer(512, closure='circular')  # every token reads every other one
+y = over_variables(over_time(x))                  # [8, 1024, 512]
+```
+
+Four forecasters use it:
+
+| Model | Mixes time | Mixes variables | In place of attention in |
+|:--|:-:|:-:|:--|
+| **TiF-T** | causal fluxer | – | PatchTST |
+| **TiF-V** | – | circular fluxer | iTransformer |
+| **TiF-S** | causal fluxer, first | circular fluxer, second | – |
+| **TiF-P** | causal fluxer, side by side | circular fluxer, side by side | – |
+
+## Results
+
+Test MSE on seven [Time-HD](https://huggingface.co/datasets/Time-HD-Anonymous/High_Dimensional_Time_Series) datasets with
+1105 to 7490 variables. Each number is the mean over the horizons 12, 24, 48 and 96, after 96 steps of history.
+
+| Model | Air&nbsp;Quality | Atec | Meter | Temp | Wind | Traffic&#8209;CA | Solar |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| DLinear | 0.432 | 0.607 | 1.002 | 0.176 | 1.032 | 0.139 | 0.234 |
+| TSMixer | 0.429 | 0.213 | 0.929 | 0.182 | 1.267 | 0.059 | 0.157 |
+| TimesNet | 0.437 | 0.302 | 0.967 | 0.217 | 1.143 | 0.081 | 0.175 |
+| PatchTST | 0.430 | 0.234 | 0.947 | 0.168 | 0.984 | 0.055 | 0.206 |
+| iTransformer | 0.429 | 0.219 | 0.932 | **0.162** | 0.977 | 0.067 | 0.156 |
+| U&#8209;Cast | 0.436 | 0.499 | 1.010 | 0.180 | 1.015 | 0.133 | 0.220 |
+| **TiF&#8209;T** | 0.428 | 0.234 | 0.947 | 0.165 | 0.983 | 0.061 | 0.181 |
+| **TiF&#8209;V** | 0.432 | **0.178** | **0.908** | **0.162** | **0.959** | 0.048 | **0.087** |
+| **TiF&#8209;S** | **0.420** | 0.188 | 0.915 | 0.164 | 0.969 | **0.046** | 0.095 |
+| **TiF&#8209;P** | 0.425 | 0.191 | 0.917 | 0.163 | **0.959** | 0.054 | 0.089 |
+
+<details>
+<summary><b>Every horizon, and the cost</b></summary>
+<br>
+<p align="center"><img src="assets/results.png" width="92%" alt="Test MSE of every model divided by that of the best baseline, for seven datasets and four horizons."></p>
+<p align="center"><sub>Test MSE divided by that of the best baseline, for the horizons 12, 24, 48 and 96 from left to right. Green is lower than
+every baseline, and a dot marks the best model.</sub></p>
+<br>
+<p align="center"><img src="assets/efficiency.png" width="92%" alt="Training time of one mixing step, of the whole model, and error against training time."></p>
+<p align="center"><sub>Training time of one mixing step (a) and of the whole model (b) in single precision, and the error against the training
+time on Traffic-CA (c).</sub></p>
+</details>
+
+## Quick start
+
+```bash
+git clone https://github.com/chenheng-xu/time-fluxer.git && cd time-fluxer
+pip install -r requirements.txt
+```
+
+Get a dataset from Hugging Face and parse it once:
+
+```bash
+pip install -U huggingface_hub
+hf download Time-HD-Anonymous/High_Dimensional_Time_Series nrel_solar_power.csv \
+    --repo-type dataset --local-dir data/TimeHD
+python -m dataset.timehd Solar
+```
+
+Train and test. One GPU is enough, and the same command resumes a run that was stopped:
+
+```bash
+python main.py --model TiF-V --dataset Solar --pred_len 96
+```
+
+The metrics, the full configuration and the best weights land in `runs/`.
+
+<details>
+<summary><b>All datasets and models</b></summary>
+<br>
+
+| `--dataset` | File | Variables | Sampling |
+|:--|:--|--:|:--|
+| `AirQuality` | `china_air_quality.csv` | 1105 | 6 hours |
+| `Atec` | `atec.csv` | 1569 | 10 min |
+| `Meter` | `smart_meters_in_london.csv` | 2898 | 30 min |
+| `Temp` | `global_temp.csv` | 3774 | 1 hour |
+| `Wind` | `global_wind.csv` | 3696 | 1 hour |
+| `Solar` | `nrel_solar_power.csv` | 5162 | 5 min |
+| `Traffic-CA` | `largest_ca.csv` | 7490 | 1 hour |
+
+`--model` is one of `TiF-T`, `TiF-V`, `TiF-S`, `TiF-P`, `PatchTST`, `iTransformer`, `TimesNet`, `TSMixer`, `DLinear` and
+`U-Cast`. Set `TIMEHD_ROOT` if the data are not in `data/TimeHD`. Any key of a configuration can follow the command, for
+example `static_kernel=none`.
+
+</details>
+
+## Documentation
+
+- [**Models**](docs/models.md): every model and option, the static kernel, the order of the variables, differences from the
+  published baselines
+- [**Training**](docs/training.md): the protocol, batch sizes, resuming, many runs on many GPUs
+- [**Development**](docs/development.md): tables and figures of the paper, tests, code style
 
 ```text
-instance norm -> linear embedding -> C tokens
-  -> C/16 -> C/256 tokens    attention of learned queries, LayerNorm
-  -> linear
-  -> C/16 -> C tokens        attention over the coarser level, residual, LayerNorm
-  -> + embedding -> linear head
+models/       the ten models              layers/      the fluxer, attention and the shared blocks
+configs/      one file per model          dataset/     the Time-HD data
+experiments/  training and measurements   scripts/     lists of runs, cluster jobs, tables
+sources/      the figures of the paper    tests/       python -m unittest discover tests
 ```
 
-Training adds its regularizer to the MSE with weight 0.01: the -log det of the correlation between
-the tokens of a level.
+## Citation
 
-### Names of the parts
-
-| Name | What it is | Where |
-|---|---|---|
-| `embedding` | series -> tokens, with `proj`, `position`, `dropout` | all but DLinear and TSMixer, which work on the series |
-| `blocks`, `<what>_blocks` | the layers in order | `time_blocks`, `variable_blocks` (shell); `blocks` (TSMixer, TimesNet); `reduce_blocks`, `restore_blocks` (U-Cast) |
-| `mixer`, `<axis>_mixer` | the part of a block that mixes tokens | every block; TSMixer has a `time_mixer` and a `variable_mixer` |
-| `norm`, `norm1`, `norm2` | normalizations in the order of use | every block; in TimesNet one `norm` that all blocks share |
-| `proj_in`, `proj_out` | projections of a mixer | attention, fluxer; the attention of U-Cast has `proj_query`, `proj_key`, `proj_value` for `proj_in` |
-| `head`, `<what>_head` | the last linear map | every model; DLinear has a `trend_head` and a `seasonal_head` |
-| `instance_statistics` | instance norm of a window, without parameters | every model but DLinear |
-| options | `layers` or `<axis>_layers`, `calendar`, `bias`, `block_norm`, `dropout`, `mixer_dropout` | `configs/` |
-
-### Aligned, not published, versions
-
-iTransformer differs from TiF-V in the mixer alone. PatchTST differs from TiF-T in the mixer and the
-norm; `block_norm=layer` is the control that differs in the mixer alone. The differences from the
-published models are:
-
-- PatchTST has no residual attention scores, zeros as end padding, and fixed sinusoidal positions.
-  With `--accum_steps` its BatchNorm statistics come from one forward pass, not from the whole
-  batch.
-- iTransformer has no LayerNorm before the head. Its embedding is the published one, a linear layer
-  and dropout, which TiF-V shares.
-
-Results should be reported as aligned versions.
-
-### Static kernel
-
-The kernel over the variables is a dynamic part read from the input plus a static part:
-
-| `static_kernel` | Definition | Parameters (3 layers) |
-|---|---|---|
-| `lowrank` (default) | `U V`: `kernel_rank` (16) coefficients per offset times as many shared channel patterns | 3 (C + 516) 16, i.e. 0.384 M at C = 7490 |
-| `explicit` | one free vector per offset | 3 (C + 4) 512, i.e. 11.5 M at C = 7490 |
-| `implicit` | sine MLP on Fourier features of the cyclic offset `r / N` | 0.114 M for any C |
-| `none` | dynamic part only | 0 |
-
-`dynamic_kernel=false` removes the dynamic part. These options are off by default:
-
-- `time_static_kernel=explicit` gives the time axis a static kernel too: one vector per lag, 3 x 12
-  x 512 = 0.018 M parameters in TiF-T for any C. It is added to the dynamic kernel before the causal
-  convolution, so a token still reads itself and earlier tokens only.
-- `time_skip` and `variable_skip` add a learned constant per channel to the kernel spectrum of their
-  axis, `H = FFT(k) + s`, which equals a learned residual `s * q` inside the filter: 512 parameters
-  per layer. A token only adds its own content, so the time axis stays causal.
-
-### Order of the variables
-
-The circular fluxer reads the order in which the variables are stored. `variable_slots=64` (off by
-default; TiF-V, TiF-S, TiF-P and iTransformer) puts the mixer of every variable layer inside
-`layers/routing.py`: each token gives itself to 64 learned slots through sigmoid gates that are read
-from it alone, the mixer runs over the slots, and the token reads them back with the same gates. Any
-relabeling of the variables then only relabels the forecast. There is no attention between variables
-and slots, and the size does not depend on C. `python -m experiments.probe orders ...` tests a
-trained model under other orders.
-
-## Training
-
-`configs/train.yaml` holds the protocol of every model, and `configs/<model>.yaml` may only add keys
-of the architecture:
-
-- Adam without weight decay, cosine from 1e-3 to 1e-6 over 20 epochs without warmup, clipping at 5,
-  stop after 5 epochs without a better validation MSE.
-- The rate is 5e-4, then 1e-4, only for a cell whose first epoch is unusable. The rule and these
-  cells are in `scripts/make_queue.py`.
-- The batch size is global: 32 windows per step for every dataset and any number of GPUs. An
-  out-of-memory error stops the run instead of shrinking the batch; `--accum_steps` splits a batch
-  to fit memory and leaves the gradient unchanged. One GPU per run is enough, so several GPUs are
-  best used for several runs.
-- On the GPU the mixer blocks of the shared shell are fused with `torch.compile` (`compile`) and
-  matrix products use TF32 (`tf32`); weights, activations and all other operations stay FP32.
-  `tests/test_compile.py` compares both with plain FP32.
-
-```bash
-export TIMEHD_ROOT=/path/to/TimeHD      # the Time-HD csv files
-python -m dataset.timehd Solar          # parse a csv into the cache, once per dataset
-python main.py --model TiF-V --dataset Solar --pred_len 96 --seed 42
-python main.py --model TiF-V --dataset Solar --pred_len 96 static_kernel=none     # any config key
-torchrun --standalone --nproc_per_node=2 main.py --model TiF-V --dataset Solar --pred_len 96
+```bibtex
+@misc{xu2027causal,
+  title  = {Causal in Time, Circular in Space for High-Dimensional Time Series Forecasting},
+  author = {Xu, Chenheng and Wu, Dan and Wu, Ying Nian and Zhu, Yixin},
+  year   = {2027},
+  note   = {Preprint}
+}
 ```
 
-A run writes `runs/<name>.json` (metrics, full config, commit, time and memory per epoch) and the
-best weights. It saves its state after every epoch: the same command resumes an interrupted run and
-skips a finished one. A run whose gradient becomes infinite or NaN ends there; the epoch with the
-best validation MSE is tested and `diverged_in_epoch` says when it happened. Without a finished
-epoch there is nothing to test and the run fails.
+## Acknowledgments
 
-### Names of the runs
+The data come from [Time-HD](https://arxiv.org/abs/2507.15119). The baselines follow the code of
+[iTransformer](https://github.com/thuml/iTransformer), [PatchTST](https://github.com/yuqinie98/PatchTST),
+[TimesNet](https://github.com/thuml/Time-Series-Library),
+[TSMixer](https://github.com/google-research/google-research/tree/master/tsmixer),
+[DLinear](https://github.com/cure-lab/LTSF-Linear) and [U-Cast](https://github.com/UnifiedTSAI/Time-HD-Lib).
 
-The name is `<model>_<dataset>_L<lookback>_H<horizon>_s<seed>` and the options given on the command
-line. Some finished runs were named before a default or a name changed:
-
-- PatchTST, iTransformer and TiF without `bias=True` have no bias in the embedding and, for TiF, in
-  the two projections of the fluxer; `bias=false` gives these models.
-- PatchTST without `block_norm` has LayerNorm.
-- TSMixer without `block_norm` has BatchNorm, and without `revin_affine` a learned scale and shift.
-- TimesNet without `calendar` has no calendar; `embedding_bias` is the earlier name of its `bias`.
-
-`models.load_weights` also reads checkpoints with earlier names of the parts.
-
-### Many runs
-
-A queue file lists one run per line; `scripts/make_queue.py` writes the current one.
-
-```bash
-python scripts/make_queue.py > manifests/queue.txt
-python -m experiments.queue manifests/queue.txt --out_dir runs --log_dir logs
-```
-
-- **One worker per GPU:** any number of workers take runs from the queue until none is left, and
-  lines can be added while they work.
-- **One Slurm account:** `scripts/train.sbatch` is a job with four GPUs, on one node or several,
-  that submits its own successor and by day a second job (`experiments/job.py`). `scripts/fit.sh`
-  runs from cron and fits a waiting job to the free GPUs. `scripts/preflight.sbatch` measures memory
-  and speed first.
-- **Several jobs or accounts:** they share one queue through a folder (`scripts/pool.py`). Each
-  worker claims the next open line, and a run that was stopped goes on from its newest saved epoch
-  wherever that lies. `scripts/pool_open.sh <folder> list` shows the state. `scripts/pool_watch.sh`
-  submits `scripts/pool.sbatch` while GPUs are free and lines are open, and `scripts/pool_node.sh`
-  is the part of that job on one node. `scripts/warm.sh` keeps the environment and the data in the
-  memory of each node, because a run that cannot start within ten minutes counts as failed.
-- **Changes while a pool runs:** `scripts/pool_rate.sh` gives a run another learning rate,
-  `scripts/pool_drop.sh` ends a run, `scripts/pool_extra.sh` adds workers to a running job, and
-  `scripts/pool_collect.sbatch` copies the finished runs to one folder and compares checksums.
-
-## Tables and figures
-
-- `scripts/paper_main_table.py --errors` turns the result files into the rows of the table with the
-  MSE and MAE of every model, `scripts/paper_counts.py` into the counts in the text, and
-  `scripts/paper_ablations.py` into the tables and counts of the ablations.
-- `sources/<figure>/plot.py` draws one figure each from the `data.json` that `sources/collect.py`
-  writes; `sources/style.py` holds the colors and fonts they share.
-  `sources/concept/` is a drawing without data. `sources/radar/` is not in the paper; the figure of
-  the cost reads its test errors.
-- `experiments/probe.py` measures trained models. `experiments/timing.py` measures the training time
-  per sample and `experiments/memory.py` the peak memory of whole models on random inputs, both with
-  the settings of training, and `experiments/mixers.py` the mixing operations alone.
-  `sources/efficiency/data.py` turns their files into the data of the figure.
-
-## Tests
-
-```bash
-python -m unittest discover tests       # CPU, about a minute
-```
-
-The tests of the compiled blocks and of attention at full size need a GPU and are skipped without
-one.
-
-## Code style
-
-`pyproject.toml` holds the rules, for ruff 0.6.4:
-
-```bash
-ruff format .
-ruff check .
-shellcheck scripts/*.sh scripts/*.sbatch
-```
-
-- Lines have at most 100 characters and strings single quotes. Imports are sorted.
-- Every module, class and function has a docstring that starts with one sentence on a line of its
-  own; in tests the names say what they check. Shapes are written as `[B, N, D] -> [B, N, D]`.
-- Comments above the code are sentences. Comments at the end of a line are short notes in lower
-  case.
-- Code and comments say what is done and why. Dates, results and decisions belong in the commit
-  message.
-- Scripts begin with what they do and how to call them.
+See also [**Vision Fluxer**](https://github.com/chenheng-xu/vision-fluxer), the same idea for images. The code has the
+[MIT license](LICENSE).
