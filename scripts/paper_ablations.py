@@ -101,7 +101,7 @@ for options in (CAUSAL, CIRCULAR):
 print('lower than PatchTST with the causal and with the circular closure:', wins, 'of 12')
 
 print('== order of the variables, H = 96')
-HOST = {'Atec': '', 'Wind': '', 'Solar': 'lr=0.0001'}
+HOST = {'Atec': '', 'Wind': '', 'Solar': 'lr=0.0005'}
 for d in VARIABLE_AXIS:
     for model, options in ((V, CAL), ('iTransformer', '')):
         first = mse(model, d, 96, options if model == V else HOST[d])

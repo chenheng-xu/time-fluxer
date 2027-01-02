@@ -11,7 +11,7 @@ Chenheng Xu &nbsp;·&nbsp; Dan Wu &nbsp;·&nbsp; Ying Nian Wu &nbsp;·&nbsp; Yix
 <p>
 <a href="https://chenheng-xu.github.io/time-fluxer-project/"><img src="https://img.shields.io/badge/Project-Page-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="Project page"></a>
 <a href="https://chenheng-xu.github.io/time-fluxer-project/#video"><img src="https://img.shields.io/badge/Video-2:42-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="Video, 2:42"></a>
-<img src="https://img.shields.io/badge/arXiv-soon-6e7681?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=0d1117" alt="arXiv: soon">
+<a href="https://arxiv.org/abs/2506.09174"><img src="https://img.shields.io/badge/arXiv-2506.09174-5cf6c8?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=0d1117" alt="arXiv 2506.09174"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5cf6c8?style=for-the-badge&labelColor=0d1117" alt="MIT license"></a>
 </p>
 
@@ -176,11 +176,14 @@ sources/      the figures of the paper    tests/       python -m unittest discov
 ## Citation
 
 ```bibtex
-@misc{xu2027causal,
-  title  = {Causal in Time, Circular in Space for High-Dimensional Time Series Forecasting},
-  author = {Xu, Chenheng and Wu, Dan and Wu, Ying Nian and Zhu, Yixin},
-  year   = {2027},
-  note   = {Preprint}
+@misc{xu2025causal,
+  title         = {Causal in Time, Circular in Space for High-Dimensional Time Series Forecasting},
+  author        = {Xu, Chenheng and Wu, Dan and Wu, Ying Nian and Zhu, Yixin},
+  year          = {2025},
+  eprint        = {2506.09174},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2506.09174}
 }
 ```
 
