@@ -8,14 +8,19 @@
   MSE and MAE of every model, `scripts/paper_counts.py` into the counts in the text, and
   `scripts/paper_ablations.py` into the tables and counts of the ablations,
   `scripts/paper_orders.py` into the errors of trained models under other orders of the variables.
+  `scripts/paper_histories.py` prints the errors of one model for every history length.
 - `sources/<figure>/plot.py` draws one figure each from the `data.json` that `sources/collect.py`
   writes; `sources/style.py` holds the colors and fonts they share.
-  `sources/concept/` is a drawing without data. `sources/radar/` is not in the paper; the figure of
-  the cost reads its test errors.
+  `sources/concept/` and `sources/overview/` are drawings without data. `sources/radar/` is not in
+  the paper; the figure of the cost reads its test errors.
 - `experiments/probe.py` measures trained models. `experiments/timing.py` measures the training time
   per sample and `experiments/memory.py` the peak memory of whole models on random inputs, both with
   the settings of training, and `experiments/mixers.py` the mixing operations alone.
   `sources/efficiency/data.py` turns their files into the data of the figure.
+- `sources/datasets/structure.py` measures the spectrum, the correlations and the autocorrelation of
+  the datasets, and `sources/datasets/data.py` turns them into the data of the figure.
+  `sources/datasets/order.py` prints the distances between neighbors in the stored order, and
+  `sources/solar/regions.py` the gains on Solar by region.
 
 ## Tests
 

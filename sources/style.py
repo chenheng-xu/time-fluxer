@@ -210,6 +210,12 @@ def cells(ax, values, norm, cmap, text, size=7, missing='\u2013', rotate=0):
         spine.set_visible(False)
 
 
+def even(center, values, least=0):
+    """A linear norm that reaches equally far to both sides of `center`."""
+    reach = max([abs(v - center) for v in values] + [least])
+    return mpl.colors.Normalize(center - reach, center + reach)
+
+
 def colorbar(fig, box, norm, cmap, ticks, label, side='bottom'):
     """A horizontal color bar in `box`, with its label below or to the left."""
     bar = fig.colorbar(
@@ -233,7 +239,7 @@ def save(fig, file):
     """Write <folder>.pdf, and a png to look at, into the folder TIF_FIGURES."""
     out, name = os.environ['TIF_FIGURES'], os.path.basename(os.path.dirname(os.path.abspath(file)))
     os.makedirs(out, exist_ok=True)
-    fig.savefig(os.path.join(out, f'{name}.pdf'))
+    fig.savefig(os.path.join(out, f'{name}.pdf'), dpi=600)
     fig.savefig(os.path.join(out, f'{name}.png'), dpi=220)
     plt.close(fig)
     print(f'[figure] {name}', flush=True)

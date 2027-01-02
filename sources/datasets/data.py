@@ -2,7 +2,7 @@
 
     python sources/datasets/data.py <folder with one npz per dataset>
 
-Each npz holds `evals`, `corr_hist`, `corr_edges`, `acf_q` and `meta`.
+The npz files come from sources/datasets/structure.py.
 """
 
 import json

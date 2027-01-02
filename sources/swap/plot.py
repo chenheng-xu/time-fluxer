@@ -9,10 +9,29 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from style import DATA, DATASETS, GRID, HORIZONS, MARKS, MODELS, WIDTH, load, panel, plt, save
+from style import DATA, DATASETS, GRID, HORIZONS, MARKS, WIDTH, load, panel, plt, save
 
 D = load(__file__)
 PAIRS = (('TiF-V', 'iTransformer'), ('TiF-T', 'PatchTST'))
+
+LOWER, HIGHER = '#5B6770', '#C0562B'  # of the discs in b
+
+
+def stretch(ratio):
+    """Axis of a: square root of the logarithm, which spreads the cells near 1."""
+    x = np.log(np.maximum(ratio, 1e-3))
+    return np.sign(x) * np.sqrt(np.abs(x))
+
+
+def shrink(x):
+    """The inverse of stretch."""
+    return np.exp(np.sign(x) * np.square(x))
+
+
+def area(ratio):
+    """Area of the disc of a change."""
+    return 9 + 95 * min(abs(np.log2(ratio)), 1.2)
+
 
 # TiF model -> {(dataset, horizon): ratio}, without the cells where a run is missing
 ratio = {
@@ -43,19 +62,17 @@ for (k, h), x in ratio['TiF-T'].items():
         )
 xs, ys = list(ratio['TiF-T'].values()), list(ratio['TiF-V'].values())
 low = [min(v) / 1.06 for v in (xs, ys)]
-high = [max(max(v), 1) * 1.045 for v in (xs, ys)]
-a.set_xscale('log')
-a.set_yscale('log')
+high = [max(max(v), 1) * 1.02 for v in (xs, ys)]
+a.set_xscale('function', functions=(stretch, shrink))
+a.set_yscale('function', functions=(stretch, shrink))
 a.set_xlim(low[0], high[0])
 a.set_ylim(low[1], high[1])
 a.fill_between([low[0], 1], low[1], 1, color='#EEF3F6', lw=0, zorder=0)
 a.axvline(1, color='#44546A', lw=0.9, ls=(0, (3, 1.6)), zorder=2)
 a.axhline(1, color='#44546A', lw=0.9, ls=(0, (3, 1.6)), zorder=2)
 for axis, lo, hi in ((a.xaxis, low[0], high[0]), (a.yaxis, low[1], high[1])):
-    ticks = [t for t in (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.4) if lo <= t <= hi]
-    axis.set_ticks(ticks if len(ticks) < 6 else [t for t in ticks if t not in (0.7, 0.9)])
+    axis.set_ticks([t for t in (0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2) if lo <= t <= hi])
     axis.set_major_formatter(lambda v, _: f'{v:g}')
-a.minorticks_off()
 a.grid(color=GRID, lw=0.7)
 a.tick_params(pad=2)
 a.set_xlabel('TiF-T / PatchTST', labelpad=2)
@@ -77,10 +94,9 @@ for g, (ours, _) in enumerate(PAIRS):
                 b.scatter(
                     g * block + c,
                     r,
-                    s=9 + 95 * min(abs(np.log2(v)), 1.2),
-                    color=MODELS[ours][0] if v < 1 else 'white',
-                    alpha=0.85 if v < 1 else 1,
-                    edgecolor=MODELS[ours][0] if v < 1 else '#C0562B',
+                    s=area(v),
+                    color=LOWER if v < 1 else 'white',
+                    edgecolor=LOWER if v < 1 else HIGHER,
                     lw=0.9,
                     zorder=3,
                     clip_on=False,
@@ -101,7 +117,7 @@ for r, (_, title) in enumerate(DATASETS):
     b.text(-0.95, r, title, ha='right', va='center', fontsize=9)
 fig.text(0.535, 0.925, 'b', fontsize=9, fontweight='bold', va='bottom')
 
-# Legends: datasets above, horizons below
+# Legends: datasets above, horizons and sizes of the discs below
 handles = [
     plt.Line2D([], [], marker='o', ls='', color=DATA[k], ms=5, mec='white', mew=0.5, label=t)
     for k, t in DATASETS
@@ -118,25 +134,25 @@ handles = [
     plt.Line2D([], [], marker=MARKS[h], ls='', color='#5B6770', ms=4.6, label=f'$H={h}$')
     for h in HORIZONS
 ]
-handles += [
-    plt.Line2D(
-        [],
-        [],
-        marker='o',
-        ls='',
-        color='white',
-        mec='#C0562B',
-        mew=0.9,
-        ms=5,
-        label='Higher error (b)',
-    )
-]
 fig.legend(
     handles=handles,
-    ncol=5,
-    loc='lower center',
-    bbox_to_anchor=(0.5, -0.03),
-    columnspacing=1.6,
+    ncol=4,
+    loc='lower left',
+    bbox_to_anchor=(0.03, -0.03),
+    columnspacing=0.9,
+    handletextpad=0.05,
+)
+handles = [
+    plt.scatter([], [], s=area(1 - c / 100), color=LOWER, lw=0.9, label=f'\u2212{c}%')
+    for c in (10, 50)
+]
+handles.append(plt.scatter([], [], s=area(1.1), fc='white', ec=HIGHER, lw=0.9, label='+10%'))
+fig.legend(
+    handles=handles,
+    ncol=3,
+    loc='lower right',
+    bbox_to_anchor=(0.995, -0.03),
+    columnspacing=1.2,
     handletextpad=0.1,
 )
 save(fig, __file__)

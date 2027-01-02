@@ -42,8 +42,8 @@ place = {m: i + (GAP_ROW if m not in OURS else 0) for i, m in enumerate(sum(ROWS
 height = len(place) + GAP_ROW
 width = len(DATASETS) * len(HORIZONS) + (len(DATASETS) - 1) * GAP_COLUMN
 
-fig = plt.figure(figsize=(WIDTH, 2.3))
-bottom, top = 0.235, 0.915
+fig = plt.figure(figsize=(WIDTH, 2.33))
+bottom, top = 0.232, 0.89
 ax = fig.add_axes([0.15, bottom, 0.69, top - bottom])
 side = fig.add_axes([0.862, bottom, 0.135, top - bottom])
 
@@ -64,7 +64,7 @@ for m, y in place.items():
                 )
             )
             if mse[m][i, j] == lowest[i, j]:
-                ax.plot(x + 0.5, y + 0.5, 'o', ms=3, color='white' if r < 0.93 else 'black', mew=0)
+                ax.plot(x + 0.5, y + 0.5, 'o', ms=3, color='black', mew=0)
 ax.set_xlim(0, width)
 ax.set_ylim(height, 0)
 ax.set_xticks([])
@@ -109,7 +109,16 @@ for m, y in place.items():
         fontweight='bold' if m in OURS else 'normal',
     )
 side.set_xticks([])
-side.text(0.5, 1.035, 'Mean', transform=side.transAxes, ha='center', va='bottom', fontsize=8)
+side.text(
+    0.5,
+    1.005,
+    'Geometric\nmean',
+    transform=side.transAxes,
+    ha='center',
+    va='bottom',
+    fontsize=8,
+    linespacing=1,
+)
 
 # Color bar and legend
 box = fig.add_axes([0.45, 0.075, 0.27, 0.036])

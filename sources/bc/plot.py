@@ -7,7 +7,6 @@ import os
 import sys
 
 import numpy as np
-from matplotlib.colors import TwoSlopeNorm
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from style import (
@@ -19,6 +18,7 @@ from style import (
     WIDTH,
     cells,
     colorbar,
+    even,
     load,
     panel,
     plt,
@@ -29,10 +29,10 @@ from style import (
 D, TITLES = load(__file__), dict(DATASETS)
 E, K = D['errors'], D['kernels']
 C = list(range(16, 97, 16))
-fig = plt.figure(figsize=(WIDTH, 2.0))
+fig = plt.figure(figsize=(WIDTH, 1.86))
 
 # a: range and geometric mean of the error over the shorter histories
-a, b = fig.add_axes([0.125, 0.41, 0.255, 0.52]), fig.add_axes([0.475, 0.41, 0.18, 0.52])
+a, b = fig.add_axes([0.125, 0.385, 0.255, 0.54]), fig.add_axes([0.475, 0.385, 0.18, 0.54])
 for r, (key, row) in enumerate(E.items()):
     for i, arm in enumerate(('causal', 'filled', 'circular')):
         if not row[arm]:
@@ -75,9 +75,11 @@ low, high = a.get_xlim()
 a.set_xticks([t for t in (0.5, 0.7, 1, 1.5, 2, 3, 4, 6) if low <= t <= high])
 a.minorticks_off()
 a.xaxis.set_major_formatter(lambda v, _: f'{v:g}')
-a.set_xlabel('MSE / model per length', labelpad=2)
+a.set_xlabel('MSE ratio to a model\ntrained per length', labelpad=2, linespacing=1)
 
 # b: the circular closure over the causal one at every length
+# Dataset -> place of its name next to its line, and alignment
+NAMES = {'AirQuality': (34, 1.53, 'bottom'), 'Atec': (52, 2.3, 'top'), 'Wind': (17, 1.14, 'bottom')}
 for key, row in E.items():
     if row['causal'] and row['circular']:
         y = [row['circular'][str(c)] / row['causal'][str(c)] for c in C]
@@ -90,8 +92,9 @@ for key, row in E.items():
             lw=1.5,
             mec='white',
             mew=0.5,
-            label=TITLES[key],
         )
+        x, height, up = NAMES[key]
+        b.text(x, height, TITLES[key], ha='left', va=up, fontsize=8)
         print(f'[bc] {key}: circular / causal', np.round(y, 3).tolist())
 b.axhline(1, color='#44546A', lw=0.9, ls=(0, (3, 1.6)), zorder=1)
 b.set_yscale('log')
@@ -113,7 +116,7 @@ for arm in ('causal', 'circular'):
 offsets = range(-2, 6)
 values = [[mean[arm].get(o) for o in offsets] for arm in ('causal', 'circular')]
 known = [v for row in values for v in row if v is not None] or [0.8, 1.2]
-norm = TwoSlopeNorm(1, min(known), max(known))
+norm = even(1, known)
 c = fig.add_axes([0.765, 0.545, 0.225, 0.28])
 cells(c, values, norm, WEIGHT, lambda v: f'{v:.2f}'.lstrip('0'), size=7, rotate=90)
 c.axvspan(0, 2, color='#EEF0F2', zorder=0)
@@ -133,7 +136,7 @@ bar = colorbar(
     'Weight / uniform',
 )
 
-# Panel letters and legends
+# Panel letters and legend
 panel(a, 'a', x=0, dx=-44, dy=0)
 panel(b, 'b', x=0, dx=-27, dy=0)
 fig.text(0.68, 0.94, 'c', fontsize=9, fontweight='bold', va='bottom')
@@ -150,28 +153,6 @@ fig.legend(
         look('causal', 'Causal fluxer'),
         look('circular', 'Circular fluxer'),
         look('filled', 'Full-window model'),
-    ],
-    ncol=3,
-    loc='lower center',
-    bbox_to_anchor=(0.36, 0.085),
-    columnspacing=1.2,
-    handletextpad=0.4,
-    handlelength=1.6,
-)
-fig.legend(
-    handles=[
-        plt.Line2D(
-            [],
-            [],
-            color=DATA[k],
-            lw=1.6,
-            marker='o',
-            ms=3.6,
-            mec='white',
-            mew=0.5,
-            label=TITLES[k],
-        )
-        for k in E
     ],
     ncol=3,
     loc='lower center',

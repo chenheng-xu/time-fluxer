@@ -26,12 +26,12 @@ SIDE = {
     'TSMixer': (6, 0, 'left'),
     'TimesNet': (6, 0, 'left'),
     'PatchTST': (0, -14, 'center'),
-    'iTransformer': (-2, 8, 'center'),
-    'U-Cast': (6, 0, 'left'),
-    'TiF-T': (-2, -12, 'center'),
-    'TiF-V': (7, 0, 'left'),
-    'TiF-S': (0, -11, 'center'),
-    'TiF-P': (-8, -1, 'right'),
+    'iTransformer': (4, 10, 'center'),
+    'U-Cast': (7, 0, 'left'),
+    'TiF-T': (-15, 12, 'center'),
+    'TiF-V': (0, -12, 'center'),
+    'TiF-S': (2, -12, 'center'),
+    'TiF-P': (-8, 0, 'right'),
 }
 
 
@@ -46,29 +46,34 @@ a, b, c = (
     for left, width in ((0.08, 0.205), (0.365, 0.205), (0.67, 0.325))
 )
 
-# a: powers of two filled, sizes of the datasets open
+# a: sizes of the datasets filled, other sizes open
 for arm, (color, marker, label) in MIXERS.items():
     points = [p for p in D['mixers'][arm]['powers'] if p[1]]
     a.plot(
         *zip(*points),
         color=color,
         marker=marker,
-        ms=4,
+        ms=3.6,
         lw=1.5,
-        mec='white',
-        mew=0.4,
+        mfc='white',
+        mew=1,
         label=label,
         zorder=3,
     )
-    a.plot(
-        *zip(*[p for p in D['mixers'][arm]['datasets'] if p[1]]),
-        'o',
-        color=color,
-        mfc='white',
-        mew=0.9,
-        ms=3.6,
-        zorder=4,
-    )
+    for n, ms in D['mixers'][arm]['datasets']:
+        if ms:
+            real = n <= REAL + 4  # with the calendar tokens
+            a.plot(
+                n,
+                ms,
+                marker,
+                color=color,
+                mfc=color if real else 'white',
+                mec='white' if real else color,
+                mew=0.4 if real else 1,
+                ms=4.8 if real else 3.6,
+                zorder=5 if real else 4,
+            )
 fused, circular = (
     dict(map(tuple, D['mixers'][k]['powers'])) for k in ('attention_fused', 'fluxer')
 )
@@ -132,18 +137,23 @@ a.set_yticks([1, 10, 100, 1000, 10000])
 b.set_yticks([1, 10, 100, 1000, 10000])
 b.set_ylim(0.5, 6e4)
 
-# c: the area of a bubble is the peak memory
+def area(gib):
+    """Area of the disc of a peak memory, large enough to surround the marker."""
+    return 3.2 * gib + 40
+
+
+# c: the disc around a marker grows with the peak memory
 for m in reversed(MODELS):
     r = (runs.get(m) or {}).get(str(REAL))
     if not r or MSE[m] is None:
         continue
     color, marker, _ = MODELS[m]
     x = r['ms_per_sample']
-    c.scatter(x, MSE[m], s=3 * r['peak_gib'] + 8, color=color, alpha=0.28, lw=0, zorder=2)
+    c.scatter(x, MSE[m], s=area(r['peak_gib']), color=color, alpha=0.28, lw=0, zorder=2)
     c.scatter(
-        x, MSE[m], s=3 * r['peak_gib'] + 8, facecolor='none', edgecolor=color, lw=0.7, zorder=2
+        x, MSE[m], s=area(r['peak_gib']), facecolor='none', edgecolor=color, lw=0.8, zorder=2
     )
-    c.plot(x, MSE[m], marker, color=color, ms=4.4, mec='white', mew=0.4, zorder=4)
+    c.plot(x, MSE[m], marker, color=color, ms=3.6, mew=0, zorder=4)
     dx, dy, side = SIDE[m]
     c.annotate(
         m,
@@ -210,7 +220,7 @@ b.legend(
     borderpad=0.1,
 )
 bubbles = [
-    plt.scatter([], [], s=3 * g + 8, color='#B9C2C8', alpha=0.6, lw=0, label=f'{g} GiB')
+    plt.scatter([], [], s=area(g), fc='#E3E7EA', ec='#7D8E97', lw=0.8, label=f'{g} GiB')
     for g in (10, 40)
 ]
 fig.legend(

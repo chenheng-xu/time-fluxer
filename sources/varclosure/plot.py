@@ -6,10 +6,8 @@ The models have no calendar tokens. a: one-sided padding. b: symmetric padding.
 import os
 import sys
 
-from matplotlib.colors import TwoSlopeNorm
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from style import DATASETS, ERROR, HORIZONS, WIDTH, cells, colorbar, load, name, plt, save
+from style import DATASETS, ERROR, HORIZONS, WIDTH, cells, colorbar, even, load, name, plt, save
 
 D, TITLES = load(__file__), dict(DATASETS)
 
@@ -27,7 +25,7 @@ change = {
     for c in ('causal', 'symmetric')
 }
 known = [v for rows in change.values() for row in rows for v in row if v is not None]
-norm = TwoSlopeNorm(0, min(-5, min(known)), max(5, max(known)))
+norm = even(0, known, 5)
 fig = plt.figure(figsize=(WIDTH, 1.42))
 for left, closure, letter, title in (
     (0.115, 'causal', 'a', 'One-sided padding'),

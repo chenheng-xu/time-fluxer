@@ -7,10 +7,22 @@ import os
 import sys
 
 import numpy as np
-from matplotlib.colors import TwoSlopeNorm
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from style import CAUSAL, CIRCULAR, DATASETS, WEIGHT, WIDTH, cells, colorbar, load, plt, save, taps
+from style import (
+    CAUSAL,
+    CIRCULAR,
+    DATASETS,
+    WEIGHT,
+    WIDTH,
+    cells,
+    colorbar,
+    even,
+    load,
+    plt,
+    save,
+    taps,
+)
 
 D, TITLES = load(__file__), dict(DATASETS)
 offsets = list(range(-2, 6))
@@ -25,7 +37,7 @@ table = {
     for arm in ('causal', 'circular')
 }
 known = [v for rows in table.values() for row in rows for v in row if v is not None]
-norm = TwoSlopeNorm(1, min(known), max(known))
+norm = even(1, known)
 fig = plt.figure(figsize=(WIDTH, 2.2))
 # Means over the datasets
 left, width = 0.2, 0.79
@@ -105,7 +117,7 @@ colorbar(
     [0.765, 0.082, 0.225, 0.032],
     norm,
     WEIGHT,
-    [t for t in (0.7, 0.8, 1, 1.2, 1.4, 1.6) if norm.vmin <= t <= norm.vmax],
+    [t for t in (0.8, 1, 1.2, 1.4, 1.6) if norm.vmin <= t <= norm.vmax],
     'Weight / uniform',
     'left',
 )

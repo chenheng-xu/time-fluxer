@@ -94,7 +94,7 @@ ax.set_ylabel('Plants', labelpad=2)
 ax.text(
     0.97,
     1.0,
-    f'{100 * np.mean(ratio < 1):.0f}% lower',
+    f'{100 * np.mean(ratio < 1):.0f}% of plants below 1',
     transform=ax.transAxes,
     ha='right',
     va='bottom',

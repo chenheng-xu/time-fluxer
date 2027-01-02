@@ -13,8 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from style import DATA, DATASETS, GRID, WIDTH, colorbar, load, mpl, panel, plt, save
 
 D = load(__file__)
-order = ['AirQuality', 'Atec', 'Meter', 'Temp', 'Wind', 'Solar', 'Traffic-CA']
 titles = dict(DATASETS)
+order = list(titles)
 SIGNED = mpl.colors.LinearSegmentedColormap.from_list(
     'signed', ['#4F98A8', '#C6DDE2', '#F7F7F4', '#CDBBDF', '#6C459A']
 )
@@ -24,10 +24,9 @@ fig = plt.figure(figsize=(WIDTH, 2.2))
 a = fig.add_axes([0.085, 0.365, 0.265, 0.57])
 for key in order:
     c = np.asarray(D[key]['cumulative'])
-    size = D[key]['C']
-    a.plot(c[:, 0] / size, c[:, 1], color=DATA[key], lw=1.6, label=titles[key])
+    a.plot(c[:, 0], c[:, 1], color=DATA[key], lw=1.6, label=titles[key])
     a.plot(
-        c[np.argmax(c[:, 1] >= 0.9), 0] / size,
+        c[np.argmax(c[:, 1] >= 0.9), 0],
         0.9,
         'o',
         color=DATA[key],
@@ -39,14 +38,14 @@ for key in order:
 a.axhline(0.9, color='#44546A', lw=0.8, ls=(0, (3, 1.6)), zorder=0)
 a.axhline(0.5, color=GRID, lw=0.8, zorder=0)
 a.set_xscale('log')
-a.set_xlim(1e-4, 1)
-a.set_xticks([1e-4, 1e-2, 1])
-a.set_xticklabels(['0.01%', '1%', '100%'])
+a.set_xlim(1, 1e4)
+a.set_xticks([1, 10, 100, 1000, 10000])
+a.set_xticklabels(['1', '10', '100', '1k', '10k'])
 a.minorticks_off()
 a.set_ylim(0, 1.03)
 a.set_yticks([0, 0.5, 0.9])
 a.set_yticklabels(['0', '0.5', '0.9'])
-a.set_xlabel('Components, share of $C$', labelpad=2)
+a.set_xlabel('Principal components', labelpad=2)
 a.set_ylabel('Cumulative variance', labelpad=2)
 panel(a, 'a', x=0, dx=-32, dy=0)
 

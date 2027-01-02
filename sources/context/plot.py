@@ -59,7 +59,7 @@ for i, (key, rows) in enumerate(value.items()):
         ax.set_yticks([r + 0.5 for r in range(len(ARMS))])
         ax.set_yticklabels([t for _, t in ARMS], fontsize=9)
     name(ax, 'abc'[i], TITLES[key], dy=14)
-fig.text(left - 0.012, 0.795, 'Observed steps', ha='right', va='center', fontsize=8)
+fig.text(left - 0.012, 0.795, 'History (steps)', ha='right', va='center', fontsize=8)
 ticks = [t for t in (0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4) if 1 / top <= t <= top]
 bar = colorbar(
     fig, [0.55, 0.165, 0.36, 0.05], norm, ERROR, ticks, 'Change of the test MSE (%)', 'left'
